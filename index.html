@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rapport de stage – Faris Hounkpatin</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow:wght@300;400;600&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --jaune: #E8A000;
+            --jaune-clair: #FFB800;
+            --noir: #0a0a0a;
+            --gris-sombre: #141414;
+            --gris-moyen: #222222;
+            --texte: #f0e8d8;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--noir);
+            color: var(--texte);
+            font-family: 'Barlow', sans-serif;
+            font-weight: 300;
+            line-height: 1.7;
+        }
+
+        /* ── HEADER ── */
+        header {
+            position: relative;
+            background-color: var(--gris-sombre);
+            border-bottom: 3px solid var(--jaune);
+            padding: 3rem 2rem 2.5rem;
+            text-align: center;
+            overflow: hidden;
+        }
+
+        header::before {
+            content: '';
+            position: absolute;
+            top: -60px;
+            right: -60px;
+            width: 260px;
+            height: 260px;
+            background: var(--jaune);
+            transform: rotate(15deg);
+            opacity: 0.07;
+            border-radius: 8px;
+        }
+
+        .header-logo {
+            width: 90px;
+            height: auto;
+            margin-bottom: 1.2rem;
+            filter: drop-shadow(0 0 12px rgba(232,160,0,0.4));
+        }
+
+        header h1 {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: clamp(2rem, 6vw, 3.8rem);
+            color: var(--jaune);
+            letter-spacing: 0.05em;
+            line-height: 1.1;
+        }
+
+        header p {
+            margin-top: 0.6rem;
+            font-size: 0.95rem;
+            font-weight: 600;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            color: rgba(240, 232, 216, 0.55);
+        }
+
+        /* ── NAV ── */
+        nav {
+            background-color: var(--jaune);
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        nav a {
+            display: inline-block;
+            padding: 0.85rem 1.6rem;
+            color: var(--noir);
+            text-decoration: none;
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 1rem;
+            letter-spacing: 0.1em;
+            transition: background 0.2s, color 0.2s;
+        }
+
+        nav a:hover {
+            background-color: var(--noir);
+            color: var(--jaune);
+        }
+
+        /* ── CONTAINER ── */
+        .container {
+            max-width: 860px;
+            margin: 0 auto;
+            padding: 3rem 1.5rem 4rem;
+        }
+
+        /* ── SECTIONS ── */
+        .section {
+            margin-bottom: 3.5rem;
+            padding: 2rem 2rem 2rem 2.5rem;
+            background-color: var(--gris-sombre);
+            border-left: 4px solid var(--jaune);
+            border-radius: 0 6px 6px 0;
+            animation: fadeUp 0.5s ease both;
+        }
+
+        @keyframes fadeUp {
+            from { opacity: 0; transform: translateY(18px); }
+            to   { opacity: 1; transform: translateY(0); }
+        }
+
+        .section:nth-child(2) { animation-delay: 0.1s; }
+        .section:nth-child(3) { animation-delay: 0.2s; }
+        .section:nth-child(4) { animation-delay: 0.3s; }
+
+        .section h2 {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 1.9rem;
+            color: var(--jaune-clair);
+            letter-spacing: 0.06em;
+            margin-bottom: 1rem;
+        }
+
+        .section p {
+            font-size: 1rem;
+            color: var(--texte);
+            margin-bottom: 0.8rem;
+        }
+
+        .section strong {
+            color: var(--jaune-clair);
+            font-weight: 600;
+        }
+
+        /* ── LISTE COMPÉTENCES ── */
+        .section ul {
+            list-style: none;
+            margin-top: 0.5rem;
+        }
+
+        .section ul li {
+            padding: 0.55rem 0 0.55rem 1.6rem;
+            position: relative;
+            font-size: 1rem;
+            color: var(--texte);
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+        }
+
+        .section ul li:last-child {
+            border-bottom: none;
+        }
+
+        .section ul li::before {
+            content: '▸';
+            position: absolute;
+            left: 0;
+            color: var(--jaune);
+            font-size: 0.9rem;
+        }
+
+        /* ── CONTACT ── */
+        .contact-email {
+            display: inline-block;
+            margin-top: 0.4rem;
+            background-color: var(--gris-moyen);
+            border: 1px solid var(--jaune);
+            border-radius: 4px;
+            padding: 0.4rem 1rem;
+            font-weight: 600;
+            color: var(--jaune-clair);
+            font-size: 0.95rem;
+            letter-spacing: 0.03em;
+        }
+
+        /* ── FOOTER ── */
+        footer {
+            text-align: center;
+            padding: 1.5rem;
+            background-color: var(--gris-sombre);
+            border-top: 2px solid var(--jaune);
+            font-size: 0.82rem;
+            color: rgba(240, 232, 216, 0.4);
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyMDAgMjEwIj4KICA8ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSgxMDAsMTA1KSByb3RhdGUoLTEwKSI+CiAgICA8cmVjdCB4PSItOTAiIHk9Ii05NSIgd2lkdGg9IjE4MCIgaGVpZ2h0PSIxOTAiIHJ4PSI2IiBmaWxsPSIjRThBMDAwIi8+CiAgICA8dGV4dCB4PSIwIiB5PSIzMCIgZm9udC1mYW1pbHk9IkFyaWFsIEJsYWNrLCBBcmlhbCwgc2Fucy1zZXJpZiIgZm9udC1zaXplPSI3MiIgZm9udC13ZWlnaHQ9IjkwMCIgZmlsbD0id2hpdGUiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGxldHRlci1zcGFjaW5nPSItMiI+Zm5hYzwvdGV4dD4KICA8L2c+Cjwvc3ZnPg==" alt="Logo Fnac" class="header-logo">
+        <h1>Rapport de stage</h1>
+        <p>Faris Hounkpatin</p>
+    </header>
+
+    <nav>
+        <a href="#apropos">À propos</a>
+        <a href="#stage">Mon stage</a>
+        <a href="#competences">Compétences</a>
+        <a href="#contact">Contact</a>
+    </nav>
+
+    <div class="container">
+
+        <div id="apropos" class="section">
+            <h2>À propos de moi</h2>
+            <p>
+                Je m'appelle <strong>Faris Hounkpatin</strong> et je suis actuellement étudiant en Bac Pro CIEL.
+                Ce site présente mon rapport de stage, mes missions, ainsi que les compétences que j'ai pu développer au cours de cette expérience professionnelle.
+            </p>
+        </div>
+
+        <div id="stage" class="section">
+            <h2>Présentation de mon stage</h2>
+            <p>
+                J'ai effectué mon stage dans l'enseigne de la <strong>FNAC</strong>, une entreprise spécialisée dans la vente de produits culturels et high tech.
+            </p>
+            <p>
+                Durant ce stage, j'ai pu découvrir le fonctionnement interne de la GU et participer à différentes tâches opérationnelles au quotidien.
+            </p>
+        </div>
+
+        <div id="competences" class="section">
+            <h2>Compétences acquises</h2>
+            <ul>
+                <li>Mise en rayon des articles</li>
+                <li>Gestion de l'unité (GU) et modification des étiquettes de prix</li>
+                <li>Travail en équipe et communication professionnelle</li>
+                <li>Traitement des retraits de commande</li>
+                <li>Changement d'OS</li>
+            </ul>
+        </div>
+
+        <div id="contact" class="section">
+            <h2>Me contacter</h2>
+            <p>Si vous souhaitez en savoir plus, vous pouvez me contacter :</p>
+            <span class="contact-email">faris28h@gmail.com</span>
+        </div>
+
+    </div>
+
+    <footer>
+        © 2026 – Rapport de stage de Faris Hounkpatin
+    </footer>
+
+</body>
+</html>
